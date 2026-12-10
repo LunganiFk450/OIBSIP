@@ -224,8 +224,7 @@ public class BookingHandler implements HttpHandler {
 
             System.out.println("Booking error: " + e.getMessage());
 
-            sendJson(exchange, 500,
-                    "{\"success\":false,\"message\":\"Unable to complete booking. Please try again.\"}");
+            sendJson(exchange, 500,"{\"success\":false,\"message\":\"Unable to complete booking. Please try again.\"}");
         }
     }
 
@@ -238,13 +237,9 @@ public class BookingHandler implements HttpHandler {
 
             String[] parts = pair.split("=", 2);
 
-            String key = URLDecoder.decode(
-                    parts[0], StandardCharsets.UTF_8
-            );
+            String key = URLDecoder.decode( parts[0], StandardCharsets.UTF_8);
 
-            String value = parts.length > 1
-                    ? URLDecoder.decode(parts[1], StandardCharsets.UTF_8)
-                    : "";
+            String value = parts.length > 1 ? URLDecoder.decode(parts[1], StandardCharsets.UTF_8) : "";
 
             values.put(key, value);
         }
@@ -253,17 +248,12 @@ public class BookingHandler implements HttpHandler {
     }
 
     // Send JSON response.
-    private void sendJson(
-            HttpExchange exchange,
-            int status,
-            String response
-    ) throws IOException {
+    private void sendJson(HttpExchange exchange,int status,String response)
+       throws IOException {
 
         byte[] bytes = response.getBytes(StandardCharsets.UTF_8);
 
-        exchange.getResponseHeaders().set(
-                "Content-Type", "application/json; charset=UTF-8"
-        );
+        exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
 
         exchange.sendResponseHeaders(status, bytes.length);
 
