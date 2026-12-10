@@ -1,0 +1,7 @@
+# Java compiled files
+**/out/
+**/*.class
+
+# Local credentials
+.env
+*.properties
